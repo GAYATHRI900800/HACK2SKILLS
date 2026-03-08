@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>LearnShift AI Cognitive Learning Coach</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginPage" class="auth">
+<div class="hero-section">
+<img src="ai-learning.png.png" class="hero-img">
+<h1 class="hero-title">LearnShift</h1>
+
+<p class="hero-text">
+AI-powered cognitive learning coach that analyzes learner behaviour from
+video engagement and quiz performance to deliver adaptive micro-learning.
+</div>
+
+<div class="auth-box">
+
+<h2>Login</h2>
+
+<input id="loginEmail" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>New user? <a href="#" onclick="showSignup()">Signup</a></p>
+
+</div>
+</div>
+
+<!-- SIGNUP -->
+
+<div id="signupPage" class="auth" style="display:none">
+<div class="auth-box">
+
+<h2>Create Account</h2>
+
+<input id="signupEmail" placeholder="Email">
+<input id="signupPassword" type="password" placeholder="Password">
+
+<button onclick="signup()">Signup</button>
+
+<p>Already have account? <a href="#" onclick="showLogin()">Login</a></p>
+
+</div>
+<div class="auth-image">
+<img src="signup-ai.png">
+</div>
+</div>
+</div>
+<!-- MAIN APP -->
+
+<div id="appPage" class="app">
+
+<div class="container">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>LearnShift</h2>
+
+<button onclick="showPage('learn')">Learning</button> <button onclick="showPage('quiz')">Quiz</button> <button onclick="showPage('report')">AI Report</button> <button onclick="showPage('tips')">Micro Tips</button>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="content">
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<h3>AI Cognitive Learning Coach</h3>
+
+<div class="user-box">
+<span id="userName">👤 Student</span>
+<button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+</div>
+
+<!-- DASHBOARD TOP -->
+
+<div class="dashboard-top">
+
+<div class="welcome-box">
+<h2 id="welcomeText"></h2>
+<p>Your personalized AI learning dashboard</p>
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3 id="videoCount">0</h3>
+<p>Videos</p>
+</div>
+
+<div class="stat-card">
+<h3 id="accuracyValue">0%</h3>
+<p>Accuracy</p>
+</div>
+
+<div class="stat-card">
+<h3 id="difficultySections">0</h3>
+<p>Difficult Sections</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- LEARNING PAGE -->
+
+<div id="learn" class="page">
+
+<div class="card">
+
+<h2>Learning Module</h2>
+
+<div class="progress-bar">
+<div class="progress-fill"></div>
+</div>
+
+<br>
+
+<video id="video" width="100%" controls>
+<source src="ml-video.mp4.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+
+<br>
+
+<div class="video-controls">
+
+<button class="action" onclick="pauseVideo()">Pause</button> <button class="action" onclick="replayVideo()">Replay</button> <button class="action" onclick="skipVideo()">Skip 10s</button>
+
+</div>
+
+<h3>Learning Difficulty Heatmap</h3>
+
+<div id="heatmapBar" class="heatmap-bar"></div>
+
+</div>
+
+</div>
+
+<!-- QUIZ PAGE -->
+
+<div id="quiz" class="page">
+
+<div class="card">
+
+<h2>AI Generated Quiz</h2>
+
+<div id="quizContainer"></div>
+
+<button class="action" onclick="submitQuiz()">Submit Quiz</button>
+
+</div>
+
+</div>
+
+<!-- REPORT PAGE -->
+
+<div id="report" class="page">
+
+<div class="card">
+
+<h2>AI Learning Report</h2>
+
+<p>Pause Count: <span id="pauseCount">0</span></p>
+<p>Replay Count: <span id="replayCount">0</span></p>
+<p>Skip Count: <span id="skipCount">0</span></p>
+<p>Quiz Errors: <span id="quizCount">0</span></p>
+
+<p id="aiInsight"></p>
+
+<h3>Learning Difficulty</h3>
+
+<div class="difficulty-bar">
+<div id="difficultyFill"></div>
+</div>
+
+<br>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+</div>
+
+<!-- MICRO LESSONS PAGE -->
+
+<div id="tips" class="page">
+
+<div class="card">
+
+<h2>AI Recommended Micro Lessons</h2>
+
+<div id="microLessons" class="micro-grid"></div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- AI COACH -->
+
+<div class="ai-coach" onclick="toggleCoach()">🤖</div>
+
+<div id="coachBox" class="coach-box">
+
+<h3>AI Learning Coach</h3>
+
+<p>I analyze pauses, replays and quiz results to recommend personalized micro-learning modules.</p>
+
+<button onclick="closeCoach()">Close</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
